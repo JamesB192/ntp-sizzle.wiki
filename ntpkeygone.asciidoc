@@ -39,18 +39,6 @@ Alice holds the key.
 
 |====
 
-== Table of Contents
-
-* link:#_synopsis[Synopsis]
-* link:#_description[Description]
-* link:#cmd[Command Line Options]
-* link:#run[Running the program]
-* link:#access[Key file access and location]
-* link:#random[Random Seed File]
-* link:#crypto[Cryptographic Data Files]
-
-'''''
-
 == Synopsis
 [verse]
 +keygone+ [+-hlctvx+] [+-ad+ 'ALGO' ...] [+-f+ 'FILE'] [+-s+ 'LINK'] \
@@ -69,7 +57,7 @@ The groups are 'NUMBER' entries long, their numbers separated by
 
 The keys file must be distributed and stored securely, which is
 beyond the scope of NTP itself. The keys can also be used as
-passwords for the link:ntpq.html[+ntpq+] utility program.
+passwords for the link:ntpq[+ntpq+] utility program.
 
 [[cmd]]
 == Command Line Options
@@ -223,9 +211,8 @@ other key files.
 
 '''''
 
-[cols="3",grid="none",frame="none",options="autowidth"]
+[cols="2",grid="none",frame="none",options="autowidth"]
 |=========================================================
-|image:icons/home.gif[height=32]link:index.html[Home Page]|
-image:icons/sitemap.png[height=32]link:sitemap.html[Site Map]|
-image:icons/mail2.gif[height=32]link:{project-contact}[Contacts]
+|image:icons/home.gif[height=32]link:index[Home Page]|
+image:icons/sitemap.png[height=32]link:sitemap[Site Map]|
 |=========================================================
