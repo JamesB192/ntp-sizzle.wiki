@@ -1,0 +1,134 @@
+= ntplogtemp(1) - log temperature data for use by ntpviz
+:numbered:
+// All names and websites particular to the project's name, hosting location,
+// and public communications channels are indirectly available here.
+:project-domain: ntpsec.org
+:project-website: https://www.ntpsec.org
+:project-weblink: https://www.ntpsec.org[www.ntpsec.org]
+:project-issuetracker: https://gitlab.com/NTPsec/ntpsec/issues
+:project-contact: https://www.ntpsec.org/channels.html
+:project-security-list: security@ntpsec.org
+:GPSD: https://gpsd.io/
+:ntpconf: ntp.conf
+:ntpconfpath: /etc/ntp.conf
+// Annoyingly, these have to be *manually* synchronized with the headers
+// on their manual pages - asciidoc doesn't expand attributes in header lines.
+:ntpdconfman: ntp.conf(5)
+:ntpfrobman: ntpfrob(8)
+:ntpkeygenman: ntpkeygen(8)
+:ntpkeysman: ntp.keys(5)
+:ntpdman: ntpd(8)
+:ntpmonman: ntpmon(1)
+:ntpleapfetch: ntpleapfetch(8)
+:ntpqman: ntpq(1)
+:ntptimeman: ntptime(8)
+:ntpwaitman: ntpwait(8)
+:ntpdigman: ntpdig(1)
+:ntpvizman: ntpviz(1)
+// Be very careful about changing things here.
+// Everything is included in HTML doc forming.
+// Borrow a second set of eyes. -- JamesB192
+
+[cols="10%,90%",frame="none",grid="none",style="verse"]
+|==============================
+|image:pic/panda.gif[]|
+{millshome}pictures.html[from the DARPA Atlantic SATNET Program (1978)]
+
+P is for patching.
+
+// This is preserved in case we ever want the historical flavor again.
+// The baby panda was scanned at University College London and used as a
+// FAX test image for a demonstration of the DARPA Atlantic SATNET Program
+// and the first transatlantic Internet connection in 1978.
+// The computing system used for that demonstration was called the Fuzzball
+// As it happened, this was also the first Internet multimedia presentation
+// and the first to use a predecessor of NTP in regular operation. The
+// image was widely copied and used for testing purposes throughout much of
+// the 1980s.
+
+|==============================
+
+== SYNOPSIS
+[verse]
+ntplogtemp [-h] [-l LOGFILE] [-o] [-w WAIT] [-v] [-V]
+
+  -h, --help            show this help message and exit
+  -l LOGFILE, --logfile LOGFILE
+                        append log data to LOGFILE instead of stdout
+  -q, --quiet                           be quiet
+  -o, --once            log one line, then exit
+  -w WAIT, --wait WAIT  wait WAIT seconds after each log line, default 60
+  -v, --verbose         be verbose
+  -V, --version         shows the program's version number and exit
+
+== DESCRIPTION
+
+ntplogtemp gathers temperature readings across a system. The standard user
+is ntpuser and should have permissions to execute lm_sensors and smartctl.
+
+The default is to write the data to stdout once every 60 seconds.
+The log file looks like this:
+
+-----------------------------------------------------
+# time, sensor, value
+1485816568 ZONE0 39.0
+1485816568 ZONE1 20.0
+1485816568 ZONE2 42.0
+1485816568 ZONE3 0.0
+-----------------------------------------------------
+
++Time+ is the POSIX time when the log line is written.
+
++Sensor+ is the sensor the temperature reading was obtained from.
+
++Value+ is the temperature reading in Celsius.
+
+== OPTIONS
+
++-h, --help+::
+  Displays usage information and exits.
+
++-l LOGFILE, --logfile LOGFILE+::
+  Append log data to LOGFILE instead of stdout
+
++-q, --quiet+::
+  Quiet output, will not display errors
+
++-o, --once+::
+  Log the data once, then exit
+
++-v, --verbose+::
+  Be verbose
+
++-w WAIT, --wait WAIT+::
+  Wait WAIT seconds after each log line.  The default is 60 seconds.  The
+  minimum wait time is 5 seconds.
+
++-V, --version+::
+ show the program's version number and exit
+
+== USAGE
+
++ntplogtemp+::
+  This is the simplest use of this program. It can be used to check the
+  temperature readings of Zones, CPU, and disk drives every minute.
+
++ntplogtemp -l /var/log/ntpstats/temperature -w 60 &+::
+  This will continuously log the temperature data in the background
+  to the file /var/log/ntpstats/temperature.  Only log every 60 seconds.
+
+== AUTHORS
+
+Gary E. Miller
+
+Keane S. Wolter
+
+== EXIT STATUS
+
+One of the following exit values will be returned:
+
+0 (EXIT_SUCCESS)::
+  Successful program execution.
+1 (EXIT_FAILURE)::
+  The operation failed or the command syntax was not valid.
+

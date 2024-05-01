@@ -1,4 +1,4 @@
-= ntpkeygone - generate public and private keys
+= ntpkeygone(8) - generate public and private keys
 :numbered:
 // All names and websites particular to the project's name, hosting location,
 // and public communications channels are indirectly available here.
@@ -8,7 +8,6 @@
 :project-issuetracker: https://gitlab.com/NTPsec/ntpsec/issues
 :project-contact: https://www.ntpsec.org/channels.html
 :project-security-list: security@ntpsec.org
-:millshome: https://www.eecis.udel.edu/~mills/
 :GPSD: https://gpsd.io/
 :ntpconf: ntp.conf
 :ntpconfpath: /etc/ntp.conf
@@ -32,8 +31,8 @@
 
 [cols="10%,90%",frame="none",grid="none",style="verse"]
 |====
-|image:pic/alice23.gif[]|
-link:pictures.html[from 'Alice's Adventures in Wonderland', Lewis Carroll]
+|image:alice23.gif[]|
+from 'Alice's Adventures in Wonderland', Lewis Carroll
 
 Alice holds the key.
 
@@ -41,7 +40,7 @@ Alice holds the key.
 
 == Synopsis
 [verse]
-+keygone+ [+-hlctvx+] [+-ad+ 'ALGO' ...] [+-f+ 'FILE'] [+-s+ 'LINK'] \
++keygone+ [+-hlctvx+] [+-ad+ 'ALGO' ...] [+-f+ 'FILE'] [+-s+ 'LINK']
           [+-n+ 'NUMBER'] [+-i+ 'INITIAL'] [+-g+ 'GAP'] 
 
 == Description
@@ -209,10 +208,12 @@ For details, see {ntpkeysman}.
 edit it by hand to change the key number or keytype and/or copy lines to
 other key files.
 
-'''''
+== EXIT STATUS
 
-[cols="2",grid="none",frame="none",options="autowidth"]
-|=========================================================
-|image:icons/home.gif[height=32]link:index[Home Page]|
-image:icons/sitemap.png[height=32]link:sitemap[Site Map]|
-|=========================================================
+One of the following exit values will be returned:
+
+0 (EXIT_SUCCESS)::
+  Successful program execution.
+
+1 (EXIT_FAILURE)::
+  The operation failed or the command syntax was not valid.

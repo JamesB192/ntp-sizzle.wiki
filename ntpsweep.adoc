@@ -1,0 +1,94 @@
+= ntpsweep(1) - print various information about given NTP servers
+:numbered:
+// All names and websites particular to the project's name, hosting location,
+// and public communications channels are indirectly available here.
+:project-domain: ntpsec.org
+:project-website: https://www.ntpsec.org
+:project-weblink: https://www.ntpsec.org[www.ntpsec.org]
+:project-issuetracker: https://gitlab.com/NTPsec/ntpsec/issues
+:project-contact: https://www.ntpsec.org/channels.html
+:project-security-list: security@ntpsec.org
+:GPSD: https://gpsd.io/
+:ntpconf: ntp.conf
+:ntpconfpath: /etc/ntp.conf
+// Annoyingly, these have to be *manually* synchronized with the headers
+// on their manual pages - asciidoc doesn't expand attributes in header lines.
+:ntpdconfman: ntp.conf(5)
+:ntpfrobman: ntpfrob(8)
+:ntpkeygenman: ntpkeygen(8)
+:ntpkeysman: ntp.keys(5)
+:ntpdman: ntpd(8)
+:ntpmonman: ntpmon(1)
+:ntpleapfetch: ntpleapfetch(8)
+:ntpqman: ntpq(1)
+:ntptimeman: ntptime(8)
+:ntpwaitman: ntpwait(8)
+:ntpdigman: ntpdig(1)
+:ntpvizman: ntpviz(1)
+// Be very careful about changing things here.
+// Everything is included in HTML doc forming.
+// Borrow a second set of eyes. -- JamesB192
+
+|==============================
+|image:broom.png[]        |
+from Wikimedia Commons
+
+A new broom sweeps clean.
+
+|==============================
+
+== Synopsis
++ntpsweep+ [+-V+ | +--version+] [+-l+ 'host']... [-p] [+-m+ 'number'] [+-s+ 'prefix'] [+-h+ 'string'] [hostfile...]
+
+
+== Description
+
+`ntpsweep` prints per host the NTP stratum level, the clock offset in
+seconds, the daemon version, the operating system and the processor.
+Optionally recursing through all peers.
+
+If no hosts are specified, `ntpsweep` reports on localhost.
+
+`ntpsweep` relies on `ntpq` and Mode 6 queries to probe servers.  This
+depends on the remote host's _restrict_ configuration allowing
+queries. Nowadays effectively all public hosts set _noquery_, so this
+script is unlikely to be useful unless you have multiple specially-
+configured timeservers on a LAN.
+
+== Options
+
++-l+ string, +--host-list+=_string_::
+  Host to execute actions on. This option may appear an unlimited number
+  of times.
++
+Use this option to specify the host on which this script operates. May
+appear multiple times.  Multiple hosts may be specified, delimited
+by commas.
+
++-p+, +--peers+::
+  Recursively list all peers a host synchronizes to.
+
++-m+ number, +--maxlevel+=_number_::
+  Traverse peers up to this level (4 is a reasonable number). This
+  option takes an integer number as its argument.
+
++-s+ string, +--strip+=_string_::
+  Strip this string from hostnames.
+
++-h+ string, +--host+=_string_::
+  Specify a single host.  Deprecated option for backward compatibility.
+
++-V+, +--version+::
+  Print the version string and exit.
+
+If host files are specified, they are treated as lists of hostnames
+to be swept, one per line.
+
+== EXIT STATUS
+
+One of the following exit values will be returned:
+
+0 (EXIT_SUCCESS)::
+  Successful program execution.
+1 (EXIT_FAILURE)::
+  The operation failed or the command syntax was not valid.
