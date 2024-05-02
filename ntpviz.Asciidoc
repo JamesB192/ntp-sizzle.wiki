@@ -32,7 +32,7 @@
 [cols="10%,90%",frame="none",grid="none",style="verse"]
 |==============================
 |image:pic/pogocell.gif[]|
-{millshome}pictures.html[from the 1969 Pogo Birthday Special]
+from the 1969 Pogo Birthday Special
 
 You could have a butterfly on your head and not even know it.
 

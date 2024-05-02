@@ -32,7 +32,7 @@
 [cols="10%,90%",frame="none",grid="none",style="verse"]
 |==============================
 |image:pic/panda.gif[]|
-{millshome}pictures.html[from the DARPA Atlantic SATNET Program (1978)]
+from the DARPA Atlantic SATNET Program (1978)
 
 P is for patching.
 

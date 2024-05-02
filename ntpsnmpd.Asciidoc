@@ -32,7 +32,7 @@
 [cols="10%,90%",frame="none",grid="none",style="verse"]
 |==============================
 |image:pic/bustardfly.gif[]|
-{millshome}pictures.html[from 'Pogo', Walt Kelly]
+from 'Pogo', Walt Kelly
 
 |==============================
 
