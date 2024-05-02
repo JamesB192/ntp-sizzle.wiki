@@ -86,7 +86,7 @@ JSON record:
 ----
 {"time":"2015-10-14T13:46:04.534916+0500",
          "offset":-0.000007,"precision":"0.084075",
-         "host":"localhost",ip:"127.0.0.1",
+         "host":"localhost","ip":"127.0.0.1",
          "stratum":2,"leap":"noleap","adjusted":false}
 ----
 
