@@ -31,7 +31,7 @@
 
 [cols="10%,90%",frame="none",grid="none",style="verse"]
 |====
-|image:alice23.gif[]|
+|image:pic/alice23.gif[]|
 from 'Alice's Adventures in Wonderland', Lewis Carroll
 
 Alice holds the key.

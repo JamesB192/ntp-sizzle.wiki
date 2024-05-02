@@ -30,7 +30,7 @@
 // Borrow a second set of eyes. -- JamesB192
 
 |==============================
-|image:broom.png[]        |
+|image:pic/broom.png[]        |
 from Wikimedia Commons
 
 A new broom sweeps clean.
